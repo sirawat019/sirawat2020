@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศิรวัชร์ ภัสสรรัตติกาล | Game & Animation Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap');
+        
+        <h2>HTML Image</h2>
+<img src="img_girl.jpg" alt="Girl in a jacket" width="500" height="600">
+        body { font-family: 'Anuphan', sans-serif; background-color: #fafaf9; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-effect {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-glow {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+        }
+        
+        #game-canvas {
+            background: #0f172a;
+            border-radius: 1rem;
+            cursor: pointer;
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', // Emerald
+                        secondary: '#6366f1', // Indigo
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-slate-800 dark:text-slate-200 transition-colors duration-300 dark:bg-slate-950">
+
+<!-- Chosen Palette: Emerald Oasis (Emerald Green, Indigo, Warm Stones) -->
+
+<!-- Application Structure Plan: 
+1. Hero Section: แนะนำตัวพร้อมรูปภาพ e860ee70-2906-44ab-9cea-9afdd3579f8f.jpg วางไว้เป็นจุดสนใจแรก
+2. Interactive Skills: ใช้ Radar Chart จาก Chart.js เพื่อแสดงระดับทักษะที่หลากหลาย
+3. Education Timeline: ประวัติการศึกษาแบบแนวตั้ง
+4. Web-Mini Game: ส่วน Interactive พิเศษเพื่อโชว์ผลงานการเขียนโปรแกรมเกมจริงๆ บนเว็บ
+5. Portfolio: ระบบกรองผลงาน (Game/Animation)
+6. Contact: ฟอร์มติดต่อแบบ Modern -->
+
+<!-- Visualization & Content Choices:
+- Profile Image: ใช้ไฟล์ e860ee70-2906-44ab-9cea-9afdd3579f8f.jpg พร้อมระบบ Fallback
+- Skills: Radar Chart (Chart.js) เพื่อความสวยงามและโต้ตอบได้
+- Game: HTML5 Canvas + JavaScript เพื่อสาธิตทักษะ Game Dev
+- NO SVG used for icons (FontAwesome/Canvas instead)
+- NO Mermaid JS used. -->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<nav class="fixed w-full z-50 glass-effect border-b border-stone-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight dark:text-white">SIRAWAT<span class="text-primary">.DEV</span></span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-medium text-sm">
+            <a href="#about" class="hover:text-primary transition-colors">เกี่ยวกับ</a>
+            <a href="#skills" class="hover:text-primary transition-colors">ทักษะ</a>
+            <a href="#projects" class="hover:text-primary transition-colors">ผลงาน</a>
+            <a href="#contact" class="hover:text-primary transition-colors">ติดต่อ</a>
+        </div>
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-slate-800 transition-colors">
+            <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+            <i class="fa-solid fa-sun text-lg hidden dark:block text-yellow-400"></i>
+        </button>
+    </div>
+</nav>
+
+<section id="about" class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2 space-y-6">
+            <div class="inline-block px-4 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-primary font-bold text-xs rounded-full uppercase tracking-widest">
+                Student Portfolio 2026
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight dark:text-white">
+                สวัสดีครับ ผมชื่อ<br>
+                <span class="text-primary">ศิรวัชร์ ภัสสรรัตติกาล</span>
+            </h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                นักศึกษาสาขา <strong class="text-slate-800 dark:text-slate-200">คอมพิวเตอร์เกมและอนิเมชั่น</strong> จากวิทยาลัยเทคนิคอุบลราชธานี 
+                ผมหลงใหลในการสร้างสรรค์โลกเสมือนจริงและการเขียนโค้ดเพื่อควบคุมกลไกต่างๆ ของเกมให้มีชีวิต
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4">
+                <a href="#projects" class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+                    ดูผลงานของผม <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#contact" class="bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 px-8 py-3 rounded-xl font-bold hover:border-primary transition-all active:scale-95">
+                    ติดต่อสอบถาม
+                </a>
+            </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center">
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                <div class="relative w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-[2rem] overflow-hidden border-4 border-white dark:border-slate-800 profile-glow">
+                    <img src="e860ee70-2906-44ab-9cea-9afdd3579f8f.jpg" alt="Sirawat Phassarattikal" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/10b981/ffffff?text=Sirawat+P.'">
+                </div>
+                <div class="absolute -bottom-4 -right-4 bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-xl border border-stone-100 dark:border-slate-800 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center text-white text-lg">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500">GPA</div>
+                        <div class="font-bold">3.00+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="py-20 bg-stone-50 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4 dark:text-white">ทักษะและความสามารถ</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto">การผสมผสานระหว่างศิลปะและการโปรแกรมเพื่อสร้างผลงานระดับมาตรฐาน</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="chart-container glass-effect p-6 rounded-3xl shadow-sm">
+                <canvas id="skillsChart"></canvas>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-stone-100 dark:border-slate-700 hover:border-primary transition-colors group">
+                    <i class="fa-solid fa-cubes text-3xl text-primary mb-4 group-hover:scale-110 transition-transform inline-block"></i>
+                    <h3 class="font-bold mb-2">3D Modeling</h3>
+                    <p class="text-sm text-slate-500">สร้างโมเดลตัวละครและฉากด้วย Blender</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-stone-100 dark:border-slate-700 hover:border-primary transition-colors group">
+                    <i class="fa-solid fa-code text-3xl text-secondary mb-4 group-hover:scale-110 transition-transform inline-block"></i>
+                    <h3 class="font-bold mb-2">C# Scripting</h3>
+                    <p class="text-sm text-slate-500">เขียนโปรแกรมควบคุมเกมด้วย Unity Engine</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-stone-100 dark:border-slate-700 hover:border-primary transition-colors group">
+                    <i class="fa-solid fa-paintbrush text-3xl text-pink-500 mb-4 group-hover:scale-110 transition-transform inline-block"></i>
+                    <h3 class="font-bold mb-2">Animation</h3>
+                    <p class="text-sm text-slate-500">ลำดับภาพและสร้างการเคลื่อนไหวที่เป็นธรรมชาติ</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-stone-100 dark:border-slate-700 hover:border-primary transition-colors group">
+                    <i class="fa-solid fa-globe text-3xl text-emerald-500 mb-4 group-hover:scale-110 transition-transform inline-block"></i>
+                    <h3 class="font-bold mb-2">Web Dev</h3>
+                    <p class="text-sm text-slate-500">พื้นฐาน HTML/CSS และ JavaScript สำหรับเว็บ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="game-demo" class="py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-8">
+        <div class="space-y-4">
+            <h2 class="text-3xl font-bold dark:text-white">Interactive Demo: Mini-Game</h2>
+            <p class="text-slate-500">ลองสัมผัสฝีมือการเขียนโค้ดของผม! กด <strong>Spacebar</strong> หรือ <strong>แตะที่หน้าจอ</strong> เพื่อช่วยเจ้าสไลม์กระโดดหลบหนาม</p>
+        </div>
+        
+        <div class="relative p-2 bg-slate-900 rounded-[1.5rem] shadow-2xl inline-block w-full">
+            <div class="absolute top-4 left-4 flex gap-4 z-10 text-white font-bold text-sm bg-black/40 px-4 py-2 rounded-full backdrop-blur-md">
+                <span>Score: <span id="game-score">0</span></span>
+            </div>
+            <canvas id="game-canvas" width="600" height="200"></canvas>
+            <div id="game-over" class="absolute inset-0 bg-slate-950/80 rounded-[1.5rem] flex flex-col items-center justify-center hidden text-white p-6">
+                <h3 class="text-2xl font-bold mb-2">Game Over!</h3>
+                <p class="mb-6 opacity-80">คุณทำคะแนนได้ดีมาก! ลองพยายามใหม่อีกครั้ง</p>
+                <button onclick="resetGame()" class="bg-primary px-8 py-2 rounded-lg font-bold hover:scale-105 transition-all">เล่นใหม่</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="py-20 bg-stone-50 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">ผลงานที่ภาคภูมิใจ</h2>
+                <p class="text-slate-500">โครงการวิจัยและพัฒนาในระหว่างการศึกษา</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="filterProjects('all')" class="project-filter active px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold transition-all">ทั้งหมด</button>
+                <button onclick="filterProjects('game')" class="project-filter px-4 py-2 bg-white dark:bg-slate-800 rounded-lg text-sm font-bold border border-stone-100 dark:border-slate-700 transition-all">Game</button>
+                <button onclick="filterProjects('art')" class="project-filter px-4 py-2 bg-white dark:bg-slate-800 rounded-lg text-sm font-bold border border-stone-100 dark:border-slate-700 transition-all">Art & 3D</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8" id="portfolio-grid">
+            <div class="project-item group" data-category="game">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-stone-100 dark:border-slate-700 transition-all group-hover:-translate-y-2 group-hover:shadow-xl">
+                    <div class="h-48 bg-emerald-100 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-primary/20 text-6xl">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] uppercase tracking-widest font-bold text-primary mb-2 block">Unity Project</span>
+                        <h3 class="text-xl font-bold mb-2 dark:text-white">Mystic Forest 2.5D</h3>
+                        <p class="text-sm text-slate-500 mb-4">เกมผจญภัยแนวสลับมุมมองที่เน้นบรรยากาศและการแก้ปริศนา</p>
+                        <button class="text-sm font-bold flex items-center gap-2 hover:text-primary transition-colors">
+                            อ่านรายละเอียด <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-item group" data-category="art">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-stone-100 dark:border-slate-700 transition-all group-hover:-translate-y-2 group-hover:shadow-xl">
+                    <div class="h-48 bg-indigo-100 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-secondary/20 text-6xl">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] uppercase tracking-widest font-bold text-secondary mb-2 block">3D Art</span>
+                        <h3 class="text-xl font-bold mb-2 dark:text-white">Cyberpunk Alleyway</h3>
+                        <p class="text-sm text-slate-500 mb-4">การจัดแสงและปั้นโมเดลฉากหลังสไตล์ไซเบอร์พังก์</p>
+                        <button class="text-sm font-bold flex items-center gap-2 hover:text-secondary transition-colors">
+                            อ่านรายละเอียด <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-item group" data-category="game">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-stone-100 dark:border-slate-700 transition-all group-hover:-translate-y-2 group-hover:shadow-xl">
+                    <div class="h-48 bg-slate-200 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-slate-400 text-6xl">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2 block">Mobile App</span>
+                        <h3 class="text-xl font-bold mb-2 dark:text-white">Quick Learn AR</h3>
+                        <p class="text-sm text-slate-500 mb-4">แอปพลิเคชันช่วยสอนแบบ AR สำหรับนักเรียนช่างเทคนิค</p>
+                        <button class="text-sm font-bold flex items-center gap-2 hover:text-slate-500 transition-colors">
+                            อ่านรายละเอียด <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="py-20 px-6 max-w-7xl mx-auto">
+    <div class="bg-slate-900 rounded-[3rem] p-12 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary opacity-5 blur-[100px]"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary opacity-5 blur-[100px]"></div>
+        
+        <div class="relative z-10 grid md:grid-cols-2 gap-16 items-center">
+            <div class="text-white space-y-8">
+                <h2 class="text-4xl font-bold leading-tight">ยินดีที่ได้รับโอกาส<br>ร่วมงานกับทุกคน</h2>
+                <p class="text-slate-400">สนใจจ้างงาน ฝึกงาน หรือสอบถามข้อมูลเพิ่มเติม สามารถติดต่อผ่านช่องทางด้านข้างได้ทันทีครับ</p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-envelope text-primary"></i>
+                        </div>
+                        <span>sirawat.p@email.com</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-location-dot text-secondary"></i>
+                        </div>
+                        <span>อุบลราชธานี, ประเทศไทย</span>
+                    </div>
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <a href="#" class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors border border-white/10 text-xl"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors border border-white/10 text-xl"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors border border-white/10 text-xl"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <form class="bg-white p-8 rounded-3xl shadow-2xl space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Full Name</label>
+                    <input type="text" placeholder="ระบุชื่อของคุณ" class="w-full px-4 py-3 bg-stone-50 border border-stone-100 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Email Address</label>
+                    <input type="email" placeholder="example@email.com" class="w-full px-4 py-3 bg-stone-50 border border-stone-100 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Message</label>
+                    <textarea rows="4" placeholder="ระบุข้อความของคุณที่นี่..." class="w-full px-4 py-3 bg-stone-50 border border-stone-100 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none transition-all"></textarea>
+                </div>
+                <button type="button" onclick="alert('ขออภัย: นี่คือหน้าตัวอย่าง ระบบส่งอีเมลจริงจะเชื่อมต่อกับ backend ในอนาคต')" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-primary transition-colors">
+                    ส่งข้อความหาศิรวัชร์
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="py-12 text-center text-slate-500 text-sm">
+    <p>© 2026 Sirawat Phassarattikal. All rights reserved.</p>
+    <p class="mt-2 flex items-center justify-center gap-1">Built with <i class="fa-solid fa-heart text-pink-500"></i> & Game Major Passion</p>
+</footer>
+
+<script>
+    // Theme Toggle Logic
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        updateChartColors();
+    });
+
+    // Chart.js Configuration
+    const ctx = document.getElementById('skillsChart').getContext('2d');
+    let skillsChart;
+
+    function initChart() {
+        const isDark = document.documentElement.classList.contains('dark');
+        const color = isDark ? '#10b981' : '#10b981';
+        const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+
+        skillsChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Unity Engine', '3D Blender', 'C# Code', 'UI Design', 'Storytelling', 'Teamwork'],
+                datasets: [{
+                    label: 'Skill Proficiency',
+                    data: [90, 85, 80, 70, 75, 95],
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    borderColor: '#10b981',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#10b981',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: gridColor },
+                        grid: { color: gridColor },
+                        pointLabels: {
+                            font: { size: 12, family: "'Anuphan', sans-serif" },
+                            color: isDark ? '#94a3b8' : '#64748b'
+                        },
+                        ticks: { display: false, stepSize: 20 }
+                    }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    function updateChartColors() {
+        if (skillsChart) {
+            skillsChart.destroy();
+            initChart();
+        }
+    }
+
+    initChart();
+
+    // Mini-Game Logic (Jump Game)
+    const canvas = document.getElementById('game-canvas');
+    const gScore = document.getElementById('game-score');
+    const gameOverOverlay = document.getElementById('game-over');
+    const gCtx = canvas.getContext('2d');
+    
+    let isPlaying = true;
+    let score = 0;
+    let frame = 0;
+    
+    const player = {
+        x: 50,
+        y: 150,
+        w: 30,
+        h: 30,
+        dy: 0,
+        jumpForce: 12,
+        gravity: 0.6,
+        isGrounded: true
+    };
+    
+    const obstacles = [];
+
+    function drawPlayer() {
+        gCtx.fillStyle = '#10b981';
+        gCtx.shadowBlur = 15;
+        gCtx.shadowColor = '#10b981';
+        gCtx.fillRect(player.x, player.y, player.w, player.h);
+        gCtx.shadowBlur = 0;
+    }
+
+    function drawObstacles() {
+        gCtx.fillStyle = '#6366f1';
+        obstacles.forEach((obs, i) => {
+            obs.x -= 5;
+            gCtx.beginPath();
+            gCtx.moveTo(obs.x, 200);
+            gCtx.lineTo(obs.x + obs.w/2, 200 - obs.h);
+            gCtx.lineTo(obs.x + obs.w, 200);
+            gCtx.fill();
+
+            // Collision check
+            if (player.x < obs.x + obs.w && player.x + player.w > obs.x && 
+                player.y + player.h > 200 - obs.h) {
+                isPlaying = false;
+                gameOverOverlay.classList.remove('hidden');
+            }
+
+            if (obs.x < -20) {
+                obstacles.splice(i, 1);
+                score++;
+                gScore.innerText = score;
+            }
+        });
+    }
+
+    function gameUpdate() {
+        if (!isPlaying) return;
+        
+        gCtx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Background line
+        gCtx.strokeStyle = '#334155';
+        gCtx.beginPath();
+        gCtx.moveTo(0, 200);
+        gCtx.lineTo(600, 200);
+        gCtx.stroke();
+
+        player.dy += player.gravity;
+        player.y += player.dy;
+        
+        if (player.y > 200 - player.h) {
+            player.y = 200 - player.h;
+            player.dy = 0;
+            player.isGrounded = true;
+        }
+
+        if (frame % 80 === 0) {
+            obstacles.push({ x: 600, w: 20, h: 20 + Math.random() * 20 });
+        }
+
+        drawPlayer();
+        drawObstacles();
+        frame++;
+        requestAnimationFrame(gameUpdate);
+    }
+
+    function jump() {
+        if (player.isGrounded && isPlaying) {
+            player.dy = -player.jumpForce;
+            player.isGrounded = false;
+        }
+    }
+
+    window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); jump(); } });
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); jump(); });
+    canvas.addEventListener('mousedown', jump);
+
+    function resetGame() {
+        score = 0;
+        frame = 0;
+        gScore.innerText = "0";
+        obstacles.length = 0;
+        isPlaying = true;
+        player.y = 150;
+        gameOverOverlay.classList.add('hidden');
+        gameUpdate();
+    }
+
+    gameUpdate();
+
+    // Portfolio Filter Logic
+    window.filterProjects = (category) => {
+        const items = document.querySelectorAll('.project-item');
+        const buttons = document.querySelectorAll('.project-filter');
+        
+        buttons.forEach(btn => {
+            btn.classList.remove('active', 'bg-primary', 'text-white');
+            btn.classList.add('bg-white', 'dark:bg-slate-800', 'border-stone-100', 'dark:border-slate-700');
+        });
+
+        const activeBtn = Array.from(buttons).find(b => b.textContent.toLowerCase().includes(category) || (category === 'all' && b.textContent.includes('ทั้งหมด')));
+        if (activeBtn) {
+            activeBtn.classList.add('active', 'bg-primary', 'text-white');
+            activeBtn.classList.remove('bg-white', 'dark:bg-slate-800');
+        }
+
+        items.forEach(item => {
+            if (category === 'all' || item.dataset.category === category) {
+                item.style.display = 'block';
+                setTimeout(() => item.style.opacity = '1', 10);
+            } else {
+                item.style.opacity = '0';
+                setTimeout(() => item.style.display = 'none', 300);
+            }
+        });
+    }
+</script>
+</body>
+</html>
